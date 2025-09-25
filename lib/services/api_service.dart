@@ -1,11 +1,13 @@
 import 'dart:convert';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
+import 'package:review_app/models/staff_model.dart';
 
 class ApiService {
   final regApi = dotenv.env['Api_test'];
   String? _token;
 
+  //login user
   Future<bool> login(String email, String password) async {
     final uri = Uri.parse('$regApi/auth/login');
     try {
@@ -29,8 +31,12 @@ class ApiService {
     }
   }
 
-  Future<void> fetchRegUser(String email, String password) async {
-    if (_token == null && !await login(email, password)) return;
+  //fetch user if login
+  Future<StaffModel?> fetchRegUser(String email, String password) async {
+    print("inside serive");
+    if (_token == null && !await login(email, password)) {
+      return null;
+    }
 
     final uri = Uri.parse('$regApi/auth/profile');
     try {
@@ -42,11 +48,16 @@ class ApiService {
       print("📊 Status: ${res.statusCode}");
       if (res.statusCode == 200) {
         print("✅ User details: ${res.body}");
+        final jsonData = json.decode(res.body);
+        print("✅ User details from json: ${jsonData}");
+        return StaffModel.fromJson(jsonData);
       } else {
         print("Failed to fetch: ${res.body}");
+        return null;
       }
     } catch (e) {
-      print(" Fetch error: $e");
+      print("Fetch error: $e");
+      return null;
     }
   }
 }

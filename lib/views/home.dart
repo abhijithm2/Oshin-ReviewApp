@@ -13,12 +13,12 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = context.watch<LoginCredProvider>().name ?? 'Guest';
+    final email = context.watch<LoginCredProvider>().email ?? 'Guest';
 
     return Scaffold(
       backgroundColor: const Color(0xFFFCECDA),
       appBar: _buildAppBar(context),
-      body: _buildBody(context, name),
+      body: _buildBody(context, email),
       bottomNavigationBar: _buildBottomNav(context),
     );
   }

@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginCredProvider extends ChangeNotifier {
-  String? _name;
+  String? _email;
   String? _password;
 
-  String? get name => _name;
+  String? get email => _email;
   String? get password => _password;
 
-  Future<void> setName(String name) async {
+  Future<void> setEmail(String email) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('name', name);
-    _name = name;
-    notifyListeners(); // Notify listeners that the name has changed
+    await prefs.setString('email', email);
+    _email = email;
+    notifyListeners(); // Notify listeners that the email has changed
   }
 
   Future<void> setPassword(String password) async {
@@ -20,14 +20,14 @@ class LoginCredProvider extends ChangeNotifier {
     print("password from $password");
     await prefs.setString('password', password);
     _password = password;
-    notifyListeners(); // Notify listeners that the name has changed
+    notifyListeners(); // Notify listeners that the email has changed
   }
 
-  Future<void> loadName() async {
+  Future<void> loademail() async {
     final prefs = await SharedPreferences.getInstance();
-    _name =
-        prefs.getString('name') ??
-        'Guest'; // Default to 'Guest' if no name is stored
-    notifyListeners(); // Notify listeners that the name has been loaded
+    _email =
+        prefs.getString('email') ??
+        'Guest'; // Default to 'Guest' if no email is stored
+    notifyListeners(); // Notify listeners that the email has been loaded
   }
 }
