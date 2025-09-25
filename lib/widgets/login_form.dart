@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:review_app/provider/login_cred_provider.dart';
 import 'package:review_app/services/api_service.dart';
+import 'package:review_app/views/question_page.dart';
 import 'package:review_app/widgets/button.dart' show MyButton;
 import 'package:review_app/widgets/radio_button.dart';
+import 'package:review_app/widgets/toast_helper.dart';
 import 'package:review_app/widgets/toggle_button.dart';
 import 'package:review_app/provider/staff_provider.dart';
 
@@ -16,15 +18,19 @@ class LoginFormWidget extends StatefulWidget {
 
 class _LoginFormWidgetState extends State<LoginFormWidget> {
   final _formKey = GlobalKey<FormState>();
-  //password eye
   bool _obscurePassword = true;
 
-  // Controllers
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
+  late final TextEditingController _emailController;
+  late final TextEditingController _passwordController;
 
-  //instance for api
   final apiService = ApiService();
+
+  @override
+  void initState() {
+    super.initState();
+    _emailController = TextEditingController();
+    _passwordController = TextEditingController();
+  }
 
   @override
   void dispose() {
@@ -33,30 +39,44 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
     super.dispose();
   }
 
+  InputDecoration _inputDecoration(String label, {Widget? suffixIcon}) {
+    return InputDecoration(
+      labelText: label,
+      border: InputBorder.none,
+      filled: true,
+      fillColor: Colors.white,
+      focusedBorder: const OutlineInputBorder(
+        borderSide: BorderSide(color: Color(0xFF64092F), width: 2.0),
+      ),
+      suffixIcon: suffixIcon,
+    );
+  }
+
+  //submit form on login page
   Future<void> _submitForm() async {
-    final staffProvider = Provider.of<StaffProvider>(context, listen: false);
     if (_formKey.currentState!.validate()) {
-      // Read values from controllers
       final email = _emailController.text.trim();
       final password = _passwordController.text;
 
-      // Save to provider (optional, if you want to store locally)
+      // Save credentials locally if needed
       await context.read<LoginCredProvider>().setEmail(email);
       await context.read<LoginCredProvider>().setPassword(password);
 
-      // Prepare payload for API
-      final payload = {
-        "email": email,
-        "password": password,
-        // You can add more fields here if needed
-      };
+      // API call through provider
+      await context.read<StaffProvider>().loginAndFetchStaff(email, password);
+      final success = await apiService.login(email, password);
 
-      print("Payload to send: $payload");
-
-      // TODO: Send to API
-      // await apiService.fetchRegUser(email, password);
-      staffProvider.loginAndFetchStaff(email, password);
-      // Handle response...
+      if (!success) {
+        ToastHelper.showToast(
+          context,
+          message: "Invalid email or password. Please try again.",
+        );
+      } else {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => QuestionPage()),
+        );
+      }
     }
   }
 
@@ -66,59 +86,43 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
       key: _formKey,
       child: Column(
         children: [
-          ToggleButtonWidget(),
+          const ToggleButtonWidget(),
           const SizedBox(height: 20),
-          // email field
+
+          // Email field
           TextFormField(
             controller: _emailController,
-            decoration: const InputDecoration(
-              labelText: 'Please enter your Email',
-              border: InputBorder.none,
-              filled: true,
-              fillColor: Colors.white,
-              focusedBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: Color(0xFF64092F), width: 2.0),
-              ),
-            ),
-            validator: (value) => value == null || value.isEmpty
-                ? 'Please enter your email'
-                : null,
+            keyboardType: TextInputType.emailAddress,
+            decoration: _inputDecoration('Enter your Email'),
+            validator: (value) =>
+                (value?.isEmpty ?? true) ? 'Please enter your email' : null,
           ),
           const SizedBox(height: 20),
+
           // Password field
-          // In your widget build method:
           TextFormField(
             controller: _passwordController,
-            obscureText: _obscurePassword, // Now controlled by variable
-            decoration: InputDecoration(
-              labelText: 'Enter your Password',
-              border: InputBorder.none,
-              filled: true,
-              fillColor: Colors.white,
-              focusedBorder: const OutlineInputBorder(
-                borderSide: BorderSide(color: Color(0xFF64092F), width: 2.0),
-              ),
+            obscureText: _obscurePassword,
+            decoration: _inputDecoration(
+              'Enter your Password',
               suffixIcon: IconButton(
                 icon: Icon(
                   _obscurePassword ? Icons.visibility_off : Icons.visibility,
                   color: Colors.grey,
                   size: 20,
                 ),
-                onPressed: () {
-                  setState(() {
-                    _obscurePassword = !_obscurePassword;
-                  });
-                },
+                onPressed: () =>
+                    setState(() => _obscurePassword = !_obscurePassword),
               ),
             ),
-            validator: (value) => value == null || value.isEmpty
-                ? 'Please enter your password'
-                : null,
+            validator: (value) =>
+                (value?.isEmpty ?? true) ? 'Please enter your password' : null,
           ),
           const SizedBox(height: 20),
-          RadioButtonState(),
+
+          const RadioButtonState(),
           const SizedBox(height: 20),
-          // Submit button
+
           MyButton(text: "Submit", onPressed: _submitForm),
         ],
       ),
