@@ -51,35 +51,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
       suffixIcon: suffixIcon,
     );
   }
-
-  // submit form on login page
-  // Future<void> _submitForm() async {
-  //   if (_formKey.currentState!.validate()) {
-  //     final email = _emailController.text.trim();
-  //     final password = _passwordController.text;
-
-  //     // Save credentials locally if needed
-  //     await context.read<LoginCredProvider>().setEmail(email);
-  //     await context.read<LoginCredProvider>().setPassword(password);
-
-  //     // API call through provider
-  //     await context.read<StaffProvider>().loginAndFetchStaff(email, password);
-  //     final success = await apiService.login(email, password);
-
-  //     if (!success) {
-  //       ToastHelper.showToast(
-  //         context,
-  //         message: "Invalid email or password. Please try again.",
-  //       );
-  //     } else {
-  //       Navigator.pushReplacement(
-  //         context,
-  //         MaterialPageRoute(builder: (context) => QuestionPage()),
-  //       );
-  //     }
-  //   }
-  // }
-
+//submiting form 
   Future<void> _submitForm() async {
     if (!_formKey.currentState!.validate()) return;
 
