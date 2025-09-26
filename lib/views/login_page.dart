@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:review_app/provider/login_cred_provider.dart';
 import 'package:review_app/views/home.dart';
-import 'package:review_app/widgets/button.dart';
+import 'package:review_app/widgets/primary_button.dart';
 import 'package:review_app/widgets/login_form.dart';
 import 'package:provider/provider.dart';
 

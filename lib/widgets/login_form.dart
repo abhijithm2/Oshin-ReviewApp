@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:review_app/provider/login_cred_provider.dart';
-import 'package:review_app/services/api_service.dart';
+import 'package:review_app/services/auth_service.dart';
 import 'package:review_app/views/question_page.dart';
-import 'package:review_app/widgets/button.dart' show MyButton;
-import 'package:review_app/widgets/radio_button.dart';
+import 'package:review_app/widgets/primary_button.dart' show MyButton;
+import 'package:review_app/widgets/forgot_button.dart';
 import 'package:review_app/widgets/toast_helper.dart';
 import 'package:review_app/widgets/toggle_button.dart';
 import 'package:review_app/provider/staff_provider.dart';
@@ -52,31 +52,53 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
     );
   }
 
-  //submit form on login page
+  // submit form on login page
+  // Future<void> _submitForm() async {
+  //   if (_formKey.currentState!.validate()) {
+  //     final email = _emailController.text.trim();
+  //     final password = _passwordController.text;
+
+  //     // Save credentials locally if needed
+  //     await context.read<LoginCredProvider>().setEmail(email);
+  //     await context.read<LoginCredProvider>().setPassword(password);
+
+  //     // API call through provider
+  //     await context.read<StaffProvider>().loginAndFetchStaff(email, password);
+  //     final success = await apiService.login(email, password);
+
+  //     if (!success) {
+  //       ToastHelper.showToast(
+  //         context,
+  //         message: "Invalid email or password. Please try again.",
+  //       );
+  //     } else {
+  //       Navigator.pushReplacement(
+  //         context,
+  //         MaterialPageRoute(builder: (context) => QuestionPage()),
+  //       );
+  //     }
+  //   }
+  // }
+
   Future<void> _submitForm() async {
-    if (_formKey.currentState!.validate()) {
-      final email = _emailController.text.trim();
-      final password = _passwordController.text;
+    if (!_formKey.currentState!.validate()) return;
 
-      // Save credentials locally if needed
-      await context.read<LoginCredProvider>().setEmail(email);
-      await context.read<LoginCredProvider>().setPassword(password);
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
 
-      // API call through provider
-      await context.read<StaffProvider>().loginAndFetchStaff(email, password);
-      final success = await apiService.login(email, password);
+    final staffProvider = context.read<StaffProvider>();
+    final success = await staffProvider.loginAndFetchStaff(email, password);
 
-      if (!success) {
-        ToastHelper.showToast(
-          context,
-          message: "Invalid email or password. Please try again.",
-        );
-      } else {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => QuestionPage()),
-        );
-      }
+    if (!success) {
+      ToastHelper.showToast(
+        context,
+        message: staffProvider.error ?? "Login failed",
+      );
+    } else {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const QuestionPage()),
+      );
     }
   }
 
@@ -120,10 +142,20 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
           ),
           const SizedBox(height: 20),
 
-          const RadioButtonState(),
+          const ForgotButtonState(),
           const SizedBox(height: 20),
 
-          MyButton(text: "Submit", onPressed: _submitForm),
+          // MyButton(text: "Submit", onPressed: _submitForm),
+          Consumer<StaffProvider>(
+            builder: (context, staffProvider, _) {
+              if (staffProvider.isLoading) {
+                return const CircularProgressIndicator(
+                  color: Color(0xFF64092F),
+                );
+              }
+              return MyButton(text: "Submit", onPressed: _submitForm);
+            },
+          ),
         ],
       ),
     );

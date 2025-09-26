@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:review_app/provider/dropdown_provider.dart';
 import 'package:review_app/provider/login_cred_provider.dart';
 import 'package:review_app/provider/staff_provider.dart';
 import 'package:review_app/provider/toggle_provider.dart';
@@ -17,7 +18,8 @@ void main() async {
       providers: [
         ChangeNotifierProvider(create: (_) => LoginCredProvider(), lazy: false),
         ChangeNotifierProvider(create: (_) => ToggleProvider()),
-         ChangeNotifierProvider(create: (_) => StaffProvider()),
+        ChangeNotifierProvider(create: (_) => StaffProvider()),
+        ChangeNotifierProvider(create: (_) => DropdownProvider()),
       ], // provide Counter object
       child: const MyApp(),
     ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:review_app/views/form_page.dart';
+import 'package:review_app/views/login_page.dart';
 import 'home.dart';
 
 void main() {

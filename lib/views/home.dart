@@ -1,11 +1,8 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:review_app/provider/login_cred_provider.dart';
 
-import 'package:review_app/views/form_page.dart';
-import 'package:review_app/widgets/button.dart';
+import 'package:review_app/widgets/primary_button.dart';
 
 
 class HomePage extends StatelessWidget {
@@ -60,8 +57,7 @@ class HomePage extends StatelessWidget {
               children: [
                 _buildLogo(),
                 _buildGreeting(name),
-           
-
+        
                 MyButton(
                   text: "Stats Page",
                   onPressed: () {

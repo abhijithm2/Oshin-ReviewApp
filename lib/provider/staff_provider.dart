@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:review_app/models/staff_model.dart';
-import 'package:review_app/services/api_service.dart';
+import 'package:review_app/services/auth_service.dart';
 
 class StaffProvider with ChangeNotifier {
   final ApiService _apiService = ApiService();
@@ -12,25 +12,26 @@ class StaffProvider with ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
 
-  Future<void> loginAndFetchStaff(String email, String password) async {
-    print("inside [rovider]");
+  //login function wit hprovider
+  Future<bool> loginAndFetchStaff(String email, String password) async {
     _isLoading = true;
     _error = null;
     notifyListeners();
 
     try {
       final staffData = await _apiService.fetchRegUser(email, password);
-      print("stafff$staffData");
-
       if (staffData != null) {
         _staff = staffData;
         print("✅ Staff loaded: ${staffData.name}, Role: ${staffData.role}");
+        return true;
       } else {
         _error = "Failed to fetch staff details";
+        return false;
       }
     } catch (e) {
       _error = "Error: $e";
       print("Provider error: $e");
+      return false;
     } finally {
       _isLoading = false;
       notifyListeners();
