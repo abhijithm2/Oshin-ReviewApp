@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:review_app/provider/customer_reg_provider.dart';
 import 'package:review_app/provider/dropdown_provider.dart';
 import 'package:review_app/provider/login_cred_provider.dart';
 import 'package:review_app/provider/staff_provider.dart';
 import 'package:review_app/provider/toggle_provider.dart';
-import 'package:review_app/views/splash.dart';
+import 'package:review_app/views/customer_reg.dart';
 import 'package:provider/provider.dart';
 
 void main() async {
@@ -20,6 +21,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => ToggleProvider()),
         ChangeNotifierProvider(create: (_) => StaffProvider()),
         ChangeNotifierProvider(create: (_) => DropdownProvider()),
+        ChangeNotifierProvider(create: (_) => CustomerRegProvider()),
       ], // provide Counter object
       child: const MyApp(),
     ),
@@ -31,6 +33,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(debugShowCheckedModeBanner: false, home: SplashScreen());
+    // return MaterialApp(debugShowCheckedModeBanner: false, home: SplashScreen());
+    return MaterialApp(debugShowCheckedModeBanner: false, home: RegUser());
   }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:review_app/provider/login_cred_provider.dart';
 import 'package:review_app/services/auth_service.dart';
+import 'package:review_app/views/customer_reg.dart';
 import 'package:review_app/views/question_page.dart';
 import 'package:review_app/widgets/primary_button.dart' show MyButton;
 import 'package:review_app/widgets/forgot_button.dart';
@@ -51,7 +52,8 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
       suffixIcon: suffixIcon,
     );
   }
-//submiting form 
+
+  //submiting form
   Future<void> _submitForm() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -69,66 +71,74 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
     } else {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const QuestionPage()),
+        MaterialPageRoute(builder: (context) => const RegUser()),
       );
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Form(
-      key: _formKey,
-      child: Column(
-        children: [
-          const ToggleButtonWidget(),
-          const SizedBox(height: 20),
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 500), // 👈 fixed width
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // const ToggleButtonWidget(),
+              const SizedBox(height: 20),
 
-          // Email field
-          TextFormField(
-            controller: _emailController,
-            keyboardType: TextInputType.emailAddress,
-            decoration: _inputDecoration('Enter your Email'),
-            validator: (value) =>
-                (value?.isEmpty ?? true) ? 'Please enter your email' : null,
-          ),
-          const SizedBox(height: 20),
-
-          // Password field
-          TextFormField(
-            controller: _passwordController,
-            obscureText: _obscurePassword,
-            decoration: _inputDecoration(
-              'Enter your Password',
-              suffixIcon: IconButton(
-                icon: Icon(
-                  _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                  color: Colors.grey,
-                  size: 20,
-                ),
-                onPressed: () =>
-                    setState(() => _obscurePassword = !_obscurePassword),
+              // Email field
+              TextFormField(
+                controller: _emailController,
+                keyboardType: TextInputType.emailAddress,
+                decoration: _inputDecoration('Enter your Email'),
+                validator: (value) =>
+                    (value?.isEmpty ?? true) ? 'Please enter your email' : null,
               ),
-            ),
-            validator: (value) =>
-                (value?.isEmpty ?? true) ? 'Please enter your password' : null,
-          ),
-          const SizedBox(height: 20),
+              const SizedBox(height: 20),
 
-          const ForgotButtonState(),
-          const SizedBox(height: 20),
+              // Password field
+              TextFormField(
+                controller: _passwordController,
+                obscureText: _obscurePassword,
+                decoration: _inputDecoration(
+                  'Enter your Password',
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _obscurePassword
+                          ? Icons.visibility_off
+                          : Icons.visibility,
+                      color: Colors.grey,
+                      size: 20,
+                    ),
+                    onPressed: () =>
+                        setState(() => _obscurePassword = !_obscurePassword),
+                  ),
+                ),
+                validator: (value) => (value?.isEmpty ?? true)
+                    ? 'Please enter your password'
+                    : null,
+              ),
+              const SizedBox(height: 20),
 
-          // MyButton(text: "Submit", onPressed: _submitForm),
-          Consumer<StaffProvider>(
-            builder: (context, staffProvider, _) {
-              if (staffProvider.isLoading) {
-                return const CircularProgressIndicator(
-                  color: Color(0xFF64092F),
-                );
-              }
-              return MyButton(text: "Submit", onPressed: _submitForm);
-            },
+              const ForgotButtonState(),
+              const SizedBox(height: 20),
+
+              Consumer<StaffProvider>(
+                builder: (context, staffProvider, _) {
+                  if (staffProvider.isLoading) {
+                    return const CircularProgressIndicator(
+                      color: Color(0xFF64092F),
+                    );
+                  }
+                  return MyButton(text: "Submit", onPressed: _submitForm);
+                },
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

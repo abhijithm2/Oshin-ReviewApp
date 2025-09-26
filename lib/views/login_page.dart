@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:review_app/provider/login_cred_provider.dart';
-import 'package:review_app/views/home.dart';
-import 'package:review_app/widgets/primary_button.dart';
 import 'package:review_app/widgets/login_form.dart';
-import 'package:provider/provider.dart';
+import 'package:review_app/widgets/main_logo.dart';
 
 class FormClass extends StatefulWidget {
   const FormClass({super.key});
@@ -42,11 +38,10 @@ class _FormClassState extends State<FormClass> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  _buildLogo(),
+                  MainLogo(),
                   const SizedBox(height: 50),
-
+                  //loginformwidget calling
                   const LoginFormWidget(),
-
                   const Padding(padding: EdgeInsets.all(8.0)),
                 ],
               ),
@@ -57,10 +52,4 @@ class _FormClassState extends State<FormClass> {
     );
   }
 
-  /// Logo
-  Widget _buildLogo() => const Image(
-    image: AssetImage("assets/main-logo2.png"),
-    width: 110,
-    height: 110,
-  );
 }
