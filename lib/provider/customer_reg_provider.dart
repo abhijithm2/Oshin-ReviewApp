@@ -1,7 +1,10 @@
+import 'dart:nativewrappers/_internal/vm/lib/developer.dart';
+
 import 'package:flutter/material.dart';
 import 'package:review_app/models/customer_reg_model.dart';
 import 'package:review_app/services/auth_service.dart';
 import 'package:review_app/services/register_service.dart';
+import 'dart:developer';
 
 class CustomerRegProvider with ChangeNotifier {
   final RegisterService _apiService = RegisterService();
@@ -17,6 +20,7 @@ class CustomerRegProvider with ChangeNotifier {
     String name,
     String email,
     String phone,
+    bool isNew,
   ) async {
     _isLoading = true;
     _error = null;
@@ -26,7 +30,9 @@ class CustomerRegProvider with ChangeNotifier {
         name,
         email,
         phone,
+        isNew,
       );
+      print("customer data in truy$customerData");
       if (customerData != null) {
         _customer = customerData;
         print(
@@ -34,7 +40,8 @@ class CustomerRegProvider with ChangeNotifier {
         );
         return true;
       } else {
-        _error = "Failed to fetch staff details";
+        print("inside else from provider");
+        _error = "Failed to Register User";
         return false;
       }
     } catch (e) {

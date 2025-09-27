@@ -5,10 +5,9 @@ class MainLogo extends StatelessWidget {
   const MainLogo({
     super.key, // ignore: unused_element
   });
-  
+
   @override
-  Widget build(BuildContext context) =>
-    Image(
+  Widget build(BuildContext context) => Image(
     image: AssetImage("assets/main-logo2.png"),
     width: 110,
     height: 110,

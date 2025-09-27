@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
@@ -11,21 +12,18 @@ class RegisterService {
     String name,
     String mail,
     String phone,
+    bool isNew
   ) async {
-    print("inside regiter user api serive$name $mail $phone");
+    log("inside regiter user api seriv == $name $mail $phone $isNew");
     final uri = Uri.parse('$regApi/auth/register-customer');
+
+    print(uri);
 
     try {
       final response = await http.post(
         uri,
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'name': name,
-          'email': mail,
-          'phone': phone,
-          "password": "defaultPass123",
-          "role": "customer",
-        }),
+        body: jsonEncode({'name': name, 'email': mail, 'phone': phone,}),
       );
       if (response.statusCode == 200) {
         print("response${response.body}");

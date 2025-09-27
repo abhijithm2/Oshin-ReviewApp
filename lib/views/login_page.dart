@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:review_app/widgets/login_form.dart';
 import 'package:review_app/widgets/main_logo.dart';
 
-class FormClass extends StatefulWidget {
-  const FormClass({super.key});
+class LoginClass extends StatefulWidget {
+  const LoginClass({super.key});
 
   @override
-  State<FormClass> createState() => _FormClassState();
+  State<LoginClass> createState() => _LoginClassState();
 }
 
-class _FormClassState extends State<FormClass> {
+class _LoginClassState extends State<LoginClass> {
   String selected = "Yes"; // default radio
 
   @override
@@ -38,9 +38,10 @@ class _FormClassState extends State<FormClass> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  //main logo widget
                   MainLogo(),
                   const SizedBox(height: 50),
-                  //loginformwidget calling
+                  //loginform widget calling
                   const LoginFormWidget(),
                   const Padding(padding: EdgeInsets.all(8.0)),
                 ],
@@ -51,5 +52,4 @@ class _FormClassState extends State<FormClass> {
       ),
     );
   }
-
 }

@@ -36,7 +36,7 @@ class _SplashScreenState extends State<SplashScreen> {
     await Future.delayed(const Duration(seconds: 3)); // wait for 5 seconds
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (context) => FormClass()),
+      MaterialPageRoute(builder: (context) => LoginClass()),
       // MaterialPageRoute(builder: (context) => HomePage()),
     );
   }
@@ -76,7 +76,6 @@ class _SplashScreenState extends State<SplashScreen> {
                   ),
 
                   const SizedBox(height: 30),
-
                 ],
               ),
             ),
