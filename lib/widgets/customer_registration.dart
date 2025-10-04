@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:review_app/provider/customer_reg_provider.dart';
 import 'package:review_app/utils/validation_utils.dart';
 import 'package:review_app/views/customer_reg.dart';
+import 'package:review_app/views/questions_view.dart';
 import 'package:review_app/widgets/main_logo.dart';
 import 'package:review_app/widgets/primary_button.dart';
 import 'package:review_app/widgets/toast_helper.dart';
@@ -67,7 +68,7 @@ class _RegUserFormWidgetState extends State<RegUserFormWidget> {
       // Navigate to success page instead of same form
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const RegUser()),
+        MaterialPageRoute(builder: (_) => const QuestionListScreen()),
       );
     }
   }

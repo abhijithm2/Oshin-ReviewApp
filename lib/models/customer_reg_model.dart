@@ -13,9 +13,14 @@ class CustomerRegisterModel {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['name'] = this.name;
-    data['email'] = this.email;
-    data['phone'] = this.phone;
+    data['name'] = name;
+    data['email'] = email;
+    data['phone'] = phone;
     return data;
+  }
+
+    @override
+  String toString() {
+    return 'CustomerRegisterModel(name: $name, email: $email, phone: $phone)';
   }
 }

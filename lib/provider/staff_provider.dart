@@ -3,7 +3,7 @@ import 'package:review_app/models/staff_model.dart';
 import 'package:review_app/services/auth_service.dart';
 
 class StaffProvider with ChangeNotifier {
-  final ApiService _apiService = ApiService();
+  final AuthService _AuthService = AuthService();
   StaffModel? _staff;
   bool _isLoading = false;
   String? _error;
@@ -19,7 +19,7 @@ class StaffProvider with ChangeNotifier {
     notifyListeners();
 
     try {
-      final staffData = await _apiService.fetchRegUser(email, password);
+      final staffData = await _AuthService.fetchRegUser(email, password);
       if (staffData != null) {
         _staff = staffData;
         print("✅ Staff loaded: ${staffData.name}, Role: ${staffData.role}");

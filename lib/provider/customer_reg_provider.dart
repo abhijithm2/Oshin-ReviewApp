@@ -1,5 +1,3 @@
-import 'dart:nativewrappers/_internal/vm/lib/developer.dart';
-
 import 'package:flutter/material.dart';
 import 'package:review_app/models/customer_reg_model.dart';
 import 'package:review_app/services/auth_service.dart';
@@ -7,7 +5,7 @@ import 'package:review_app/services/register_service.dart';
 import 'dart:developer';
 
 class CustomerRegProvider with ChangeNotifier {
-  final RegisterService _apiService = RegisterService();
+  final RegisterService _AuthService = RegisterService();
   CustomerRegisterModel? _customer;
   bool _isLoading = false;
   String? _error;
@@ -26,13 +24,15 @@ class CustomerRegProvider with ChangeNotifier {
     _error = null;
     notifyListeners();
     try {
-      final customerData = await _apiService.registerCustomer(
+      final customerData = await _AuthService.registerCustomer(
         name,
         email,
         phone,
         isNew,
       );
-      print("customer data in truy$customerData");
+      print("customer data in truy${customerData.toString()}");
+      print("customer data in truy $customerData");
+
       if (customerData != null) {
         _customer = customerData;
         print(

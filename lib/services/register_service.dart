@@ -12,7 +12,7 @@ class RegisterService {
     String name,
     String mail,
     String phone,
-    bool isNew
+    bool isNew,
   ) async {
     log("inside regiter user api seriv == $name $mail $phone $isNew");
     final uri = Uri.parse('$regApi/auth/register-customer');
@@ -23,10 +23,13 @@ class RegisterService {
       final response = await http.post(
         uri,
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'name': name, 'email': mail, 'phone': phone,}),
+        body: jsonEncode({'name': name, 'email': mail, 'phone': phone}),
       );
       if (response.statusCode == 200) {
-        print("response${response.body}");
+        print("responsefor customer${response.body}");
+        final data = jsonDecode(response.body);
+        final customer = CustomerRegisterModel.fromJson(data);
+        return customer;
       } else {
         print("eroor${response.body}");
       }

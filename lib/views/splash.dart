@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:review_app/views/login_page.dart';
-import 'home.dart';
+import 'package:review_app/views/questions_view.dart';
+
 
 void main() {
   runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: SplashScreen(),
-      routes: {'/home': (context) => HomePage()},
     );
   }
 }
@@ -37,7 +39,7 @@ class _SplashScreenState extends State<SplashScreen> {
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (context) => LoginClass()),
-      // MaterialPageRoute(builder: (context) => HomePage()),
+      
     );
   }
 
