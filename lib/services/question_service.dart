@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import 'package:review_app/models/question_list_model.dart';
+import 'package:review_app/models/review_model.dart';
 import 'package:review_app/services/auth_service.dart';
 
 class QuestionService {
@@ -61,6 +62,78 @@ Future<List<GetQuestionModel>?> getQuestionList() async {
   }
 
   return null;
+}
+
+
+
+
+  /// 🔹 Submit feedback + ratings to API
+/// 🔹 Submit feedback + ratings to API (with refresh token handling)
+Future<bool> submitFeedback(QuestionRatingModel model) async {
+  final url = Uri.parse('$regApi/ratings/submit');
+  print("📡 Submitting feedback to: $url");
+
+  try {
+    // 🔹 Add authorization header
+    var headers = {
+      "Content-Type": "application/json",
+      if (_authService.token != null)
+        "Authorization": "Bearer ${_authService.token}",
+    };
+
+    // 🔹 First attempt
+    var response = await http.post(
+      url,
+      headers: headers,
+      body: jsonEncode(model.toJson()),
+    );
+
+    print("📥 Response: ${response.statusCode}");
+
+    if (response.statusCode == 200) {
+      print("✅ Feedback submitted successfully: ${response.body}");
+      return true;
+    }
+
+    // 🔹 Handle expired token
+    if (response.statusCode == 401) {
+      print("⚠️ Access token expired. Attempting refresh...");
+
+      final refreshed = await _authService.refreshToken();
+      if (refreshed) {
+        print("🔄 Token refreshed successfully. Retrying request...");
+
+        headers = {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer ${_authService.token}",
+        };
+
+        response = await http.post(
+          url,
+          headers: headers,
+          body: jsonEncode(model.toJson()),
+        );
+
+        if (response.statusCode == 200) {
+          print("✅ Feedback submitted after token refresh: ${response.body}");
+          return true;
+        } else {
+          print("❌ Retry failed: ${response.statusCode} -> ${response.body}");
+          return false;
+        }
+      } else {
+        print("❌ Refresh token invalid. Logging out...");
+         _authService.logout();
+        return false;
+      }
+    }
+
+    print("❌ Server error: ${response.statusCode} -> ${response.body}");
+    return false;
+  } catch (e) {
+    print("⚠️ Exception submitting feedback: $e");
+    return false;
+  }
 }
 
 

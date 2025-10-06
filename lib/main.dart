@@ -9,6 +9,7 @@ import 'package:review_app/provider/staff_provider.dart';
 import 'package:review_app/provider/toggle_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:review_app/views/splash.dart';
+import 'package:review_app/widgets/thankyou_ui.dart';
 
 void main() async {
   await dotenv.load(fileName: ".env");
@@ -23,7 +24,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => StaffProvider()),
         ChangeNotifierProvider(create: (_) => DropdownProvider()),
         ChangeNotifierProvider(create: (_) => CustomerRegProvider()),
-        ChangeNotifierProvider(create: (_) => QuestionProvider())
+        ChangeNotifierProvider(create: (_) => QuestionProvider()),
       ], // provide object
       child: const MyApp(),
     ),
@@ -36,6 +37,5 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(debugShowCheckedModeBanner: false, home: SplashScreen());
-    // return MaterialApp(debugShowCheckedModeBanner: false, home: GreetingScreen());
   }
 }

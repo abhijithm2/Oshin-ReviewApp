@@ -7,14 +7,15 @@ class GetQuestionModel {
   bool? isActive;
   String? createdAt;
 
-  GetQuestionModel(
-      {this.id,
-      this.businessType,
-      this.questionText,
-      this.displayOrder,
-      this.category,
-      this.isActive,
-      this.createdAt});
+  GetQuestionModel({
+    this.id,
+    this.businessType,
+    this.questionText,
+    this.displayOrder,
+    this.category,
+    this.isActive,
+    this.createdAt,
+  });
 
   GetQuestionModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -36,5 +37,10 @@ class GetQuestionModel {
     data['is_active'] = this.isActive;
     data['created_at'] = this.createdAt;
     return data;
+  }
+
+  @override
+  String toString() {
+    return 'GetQuestionModel{id: $id, businessType: $businessType, questionText: $questionText, displayOrder: $displayOrder, category: $category, isActive: $isActive, createdAt: $createdAt}';
   }
 }

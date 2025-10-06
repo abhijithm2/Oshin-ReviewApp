@@ -4,7 +4,6 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import 'package:review_app/models/staff_model.dart';
 
-
 class AuthService {
   static final AuthService _instance = AuthService._internal();
   factory AuthService() => _instance;
@@ -75,7 +74,7 @@ class AuthService {
     }
   }
 
-    Future<StaffModel?> fetchRegUser(String email, String password) async {
+  Future<StaffModel?> fetchRegUser(String email, String password) async {
     print("inside serive");
     if (_token == null && !await login(email, password)) {
       return null;

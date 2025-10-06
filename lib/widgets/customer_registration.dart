@@ -47,31 +47,36 @@ class _RegUserFormWidgetState extends State<RegUserFormWidget> {
       borderSide: BorderSide(color: Colors.red, width: 1.0),
     ),
   );
+Future<void> _registerUser() async {
+  if (!_formKey.currentState!.validate()) return;
 
-  Future<void> _registerUser() async {
-    if (!_formKey.currentState!.validate()) return;
+  final customerProvider = context.read<CustomerRegProvider>();
+  final success = await customerProvider.registerAndFetchCustomer(
+    _nameController.text.trim(),
+    _mailController.text.trim(),
+    _phoneController.text.trim(),
+    isNew,
+  );
 
-    final customerProvider = context.read<CustomerRegProvider>();
-    final success = await customerProvider.registerAndFetchCustomer(
-      _nameController.text.trim(),
-      _mailController.text.trim(),
-      _phoneController.text.trim(),
-      isNew,
+  if (!success) {
+    ToastHelper.showToast(
+      context,
+      message: customerProvider.error ?? "Registration failed",
     );
-
-    if (!success) {
-      ToastHelper.showToast(
-        context,
-        message: customerProvider.error ?? "Registration failed",
-      );
-    } else {
-      // Navigate to success page instead of same form
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const QuestionListScreen()),
-      );
-    }
+  } else {
+    // Navigate to success page with the three values
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) => QuestionListScreen(
+          name: _nameController.text.trim(),
+          email: _mailController.text.trim(),
+          phone: _phoneController.text.trim(),
+        ),
+      ),
+    );
   }
+}
 
   @override
   Widget build(BuildContext context) {
